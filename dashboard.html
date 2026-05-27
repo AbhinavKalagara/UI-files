@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootyMath Pro: Balanced Pitch - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #1e5631;
+            --accent-green: #4c9a2a;
+            --light-green: #e8f5e9;
+            --silver-precision: #708090;
+            --silver-light: #f4f6f4;
+            --silver-border: #d1d5db;
+            --dark-charcoal: #212529;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--silver-light); color: var(--dark-charcoal); min-height: 100vh; display: flex; flex-direction: column; }
+        header { background-color: var(--primary-green); color: var(--white); padding: 0.75rem 2rem; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.5px; display: flex; align-items: center; gap: 0.5rem; }
+        .logo span { color: var(--accent-green); }
+        nav ul { display: flex; list-style: none; gap: 1.5rem; }
+        nav ul li a { text-decoration: none; color: rgba(255, 255, 255, 0.8); font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.5rem 0.75rem; border-bottom: 2px solid transparent; transition: all 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { color: var(--white); border-bottom: 2px solid var(--accent-green); }
+        main { max-width: 1400px; width: 100%; margin: 2rem auto; padding: 0 2rem; flex-grow: 1; }
+        .page-header { margin-bottom: 2rem; }
+        .page-header h1 { font-size: 2rem; color: var(--primary-green); font-weight: 600; }
+        .page-header p { color: var(--silver-precision); font-size: 0.95rem; }
+        .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+        .card { background-color: var(--white); border-radius: 10px; padding: 1.5rem; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.02); }
+        .col-6 { grid-column: span 6; }
+        .card-title { font-size: 1.1rem; font-weight: 600; color: var(--primary-green); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--silver-light); padding-bottom: 0.5rem; }
+        .blank-chart-space { width: 100%; height: 280px; border: 2px dashed var(--silver-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--silver-precision); background-color: var(--silver-light); }
+        .blank-chart-space i { font-size: 2.5rem; }
+        footer { background-color: var(--dark-charcoal); color: rgba(255, 255, 255, 0.5); text-align: center; padding: 1.5rem; font-size: 0.85rem; margin-top: 3rem; border-top: 3px solid var(--primary-green); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><i class="fa-solid fa-calculator"></i> FootyMath <span>Pro</span></div>
+            <nav>
+                <ul>
+                    <li><a href="footy.html">Home</a></li>
+                    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="simulator.html">Simulator</a></li>
+                    <li><a href="goals.html">Goals</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="page-header">
+            <h1>Performance Analytics</h1>
+            <p>Visual comparisons generated against baseline standard vectors.</p>
+        </div>
+        <div class="grid">
+            <div class="card col-6">
+                <div class="card-title"><i class="fa-solid fa-chart-line"></i> Performance vs. Benchmark Data</div>
+                <div class="blank-chart-space"><i class="fa-solid fa-chart-area"></i></div>
+            </div>
+            <div class="card col-6">
+                <div class="card-title"><i class="fa-solid fa-heart-pulse"></i> Exponential Fatigue Curves</div>
+                <div class="blank-chart-space"><i class="fa-solid fa-wave-square"></i></div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>FootyMath Pro: Balanced Pitch © 2026. Democratizing Grassroots Sports Analytics with Data-Driven Mentorship.</p>
+    </footer>
+</body>
+</html>

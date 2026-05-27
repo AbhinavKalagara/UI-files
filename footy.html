@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootyMath Pro: Balanced Pitch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-green: #1e5631;
+            --accent-green: #4c9a2a;
+            --light-green: #e8f5e9;
+            --silver-precision: #708090;
+            --silver-light: #f4f6f4;
+            --silver-border: #d1d5db;
+            --dark-charcoal: #212529;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--silver-light);
+            color: var(--dark-charcoal);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 0.75rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent-green);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--white);
+            border-bottom: 2px solid var(--accent-green);
+        }
+
+        .user-profile {
+            font-size: 1.2rem;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* --- MAIN LAYOUT --- */
+        main {
+            max-width: 1400px;
+            width: 100%;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex-grow: 1;
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .dashboard-title h1 {
+            font-size: 2rem;
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .dashboard-title p {
+            color: var(--silver-precision);
+            font-size: 0.95rem;
+        }
+
+        /* --- BUTTONS & CONTROLS --- */
+        .btn-simulate {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-simulate:hover {
+            background-color: #153e22;
+        }
+
+        .btn-simulate:active {
+            transform: scale(0.98);
+        }
+
+        /* --- GRID SYSTEM --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .col-12 { grid-column: span 12; }
+        .col-8 { grid-column: span 8; }
+        .col-6 { grid-column: span 6; }
+        .col-4 { grid-column: span 4; }
+
+        @media (max-width: 1024px) {
+            .col-8, .col-4 { grid-column: span 12; }
+        }
+        @media (max-width: 768px) {
+            .col-6 { grid-column: span 12; }
+            nav ul { display: none; } 
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--silver-light);
+            padding-bottom: 0.5rem;
+        }
+
+        /* --- BLANK UI EMBED STATE --- */
+        .blank-ui-space {
+            width: 100%;
+            height: 220px;
+            border: 2px dashed var(--silver-border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--silver-precision);
+            background-color: var(--silver-light);
+            gap: 0.5rem;
+        }
+
+        .blank-ui-space i {
+            font-size: 2.5rem;
+        }
+
+        .timeline-container {
+            margin: 1.5rem 0;
+            padding: 0 1rem;
+        }
+
+        .timeline-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--silver-border);
+            outline: none;
+        }
+
+        .timeline-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            cursor: pointer;
+            border: 2px solid var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--silver-precision);
+            font-weight: 500;
+        }
+
+        .empty-progress-track {
+            width: 100%;
+            height: 8px;
+            background-color: var(--silver-border);
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark-charcoal);
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            margin-top: 3rem;
+            border-top: 3px solid var(--primary-green);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-calculator"></i> FootyMath <span>Pro</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="footy.html" class="active">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="simulator.html">Simulator</a></li>
+                    <li><a href="goals.html">Goals</a></li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <i class="fa-solid fa-circle-user"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="dashboard-header">
+            <div class="dashboard-title">
+                <h1>Overview & Data Collection</h1>
+                <p>Data-driven strategy powered by Markov Chains & Monte Carlo Simulations</p>
+            </div>
+            <button class="btn-simulate">
+                <i class="fa-solid fa-play"></i> Run Simulation
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <div class="card col-6">
+                <div class="card-title">
+                    <i class="fa-solid fa-chart-line"></i> Performance vs. Benchmark
+                </div>
+                <div class="blank-ui-space">
+                    <i class="fa-solid fa-chart-area"></i>
+                </div>
+                <div class="timeline-labels" style="padding: 0 5px; margin-top: 1rem;">
+                    <span>Match 1</span>
+                    <span>Match 2</span>
+                    <span>Match 3</span>
+                    <span>Match 4</span>
+                    <span>Match 5</span>
+                </div>
+            </div>
+
+            <div class="card col-6">
+                <div class="card-title">
+                    <i class="fa-solid fa-heart-pulse"></i> Fatigue Curves
+                </div>
+                <div class="blank-ui-space">
+                    <i class="fa-solid fa-wave-square"></i>
+                </div>
+                <div class="timeline-labels" style="padding: 0 10px; margin-top: 1rem;">
+                    <span>0'</span>
+                    <span>20'</span>
+                    <span>40'</span>
+                    <span>60'</span>
+                    <span>80'</span>
+                    <span>90'</span>
+                </div>
+            </div>
+
+            <div class="card col-8">
+                <div class="card-title">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Substitution Optimization Timeline
+                </div>
+                <div class="timeline-container">
+                    <input type="range" min="0" max="90" value="0" class="timeline-slider" id="matchSlider">
+                    <div class="timeline-labels">
+                        <span>0'</span>
+                        <span>15'</span>
+                        <span>30'</span>
+                        <span>45' (HT)</span>
+                        <span>60' - 75'</span>
+                        <span>80'</span>
+                        <span>90'</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card col-4">
+                <div class="card-title">
+                    <i class="fa-solid fa-shuffle"></i> Strategy Recommendations
+                </div>
+                <div class="blank-ui-space">
+                    <i class="fa-solid fa-rectangle-list"></i>
+                </div>
+            </div>
+
+            <div class="card col-12">
+                <div class="card-title">
+                    <i class="fa-solid fa-bullseye"></i> NGO Squad SMART Target Progression
+                </div>
+                <div class="goal-list">
+                    <div class="goal-item">
+                        <div class="goal-info">
+                            <span class="goal-desc">Increase defensive interception rate (Target: 45%)</span>
+                        </div>
+                        <div class="empty-progress-track"></div>
+                    </div>
+                    <div class="goal-item" style="margin-top: 1rem;">
+                        <div class="goal-info">
+                            <span class="goal-desc">Team Pass Accuracy Benchmarking (Target: 75% accuracy)</span>
+                        </div>
+                        <div class="empty-progress-track"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>FootyMath Pro: Balanced Pitch © 2026. Democratizing Grassroots Sports Analytics with Data-Driven Mentorship.</p>
+    </footer>
+
+</body>
+</html>
